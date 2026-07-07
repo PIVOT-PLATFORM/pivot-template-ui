@@ -1,0 +1,95 @@
+version: "2.0"
+
+github:
+  controls:
+
+    # --- Supply chain : SHA pinning ---
+    actionsMustBePinnedByCommitSha:
+      enabled: true
+      trustedOwners:
+        - slsa-framework
+
+    actionsMustNotBeArchived:
+      enabled: true
+
+    actionsMustNotCarryKnownCVEs:
+      enabled: true
+
+    githubActionMustComeFromAuthorizedSources:
+      enabled: true
+      trustGithubOfficialActions: true
+      trustSameOrgActions: true
+      trustedGithubActions:
+        - aquasecurity/trivy-action
+        - ossf/scorecard-action
+        - gitleaks/gitleaks-action
+        - getplumber/plumber
+        - browser-actions/setup-chrome
+        - zaproxy/action-baseline
+        - zaproxy/action-full-scan
+        - docker/setup-buildx-action
+        - docker/login-action
+        - slsa-framework/slsa-github-generator
+
+    containerImageMustNotUseForbiddenTags:
+      enabled: true
+      tags:
+        - latest
+        - dev
+        - development
+        - staging
+        - main
+        - master
+        - HEAD
+      containerImagesMustBePinnedByDigest: false
+
+    pipelineMustNotEnableDebugTrace:
+      enabled: true
+      forbiddenVariables:
+        - ACTIONS_STEP_DEBUG
+        - ACTIONS_RUNNER_DEBUG
+
+    pipelineMustNotUseDockerInDocker:
+      enabled: true
+      detectInsecureDaemon: true
+
+    pipelineMustNotExecuteUnverifiedScripts:
+      enabled: true
+      trustedUrls: []
+
+    workflowMustNotInjectUserInputInScripts:
+      enabled: true
+
+    workflowMustNotUseDangerousTriggers:
+      enabled: true
+
+    workflowsMustDeclarePermissions:
+      enabled: true
+
+    workflowMustNotGrantPermissionsWriteAll:
+      enabled: true
+
+    reusableWorkflowsMustNotInheritSecrets:
+      enabled: true
+
+    securityJobsMustNotBeWeakened:
+      enabled: true
+      securityJobPatterns:
+        - "*codeql*"
+        - "*gitleaks*"
+        - "*semgrep*"
+        - "*plumber*"
+        - "*sast*"
+        - "*sca*"
+        - "*trivy*"
+        - "*scorecard*"
+        - "*security*"
+        - "*scan*"
+
+    branchMustBeProtected:
+      enabled: true
+      defaultMustBeProtected: true
+      namePatterns:
+        - main
+      allowForcePush: false
+      codeOwnerApprovalRequired: true

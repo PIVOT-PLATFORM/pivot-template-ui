@@ -1,0 +1,9 @@
+{
+  "{module}": {
+    "home": {
+      "title": "{Module} Module",
+      "description": "Welcome to the {Module} module.",
+      "welcome": "Welcome"
+    }
+  }
+}
