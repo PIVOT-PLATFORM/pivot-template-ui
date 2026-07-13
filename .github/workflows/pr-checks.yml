@@ -19,4 +19,4 @@ jobs:
           persist-credentials: false
 
       - name: Plumber
-        uses: getplumber/plumber@v2
+        uses: getplumber/plumber@a0658c7fbd82163d75803cce492d18e50ef71afd # v0.3.68
